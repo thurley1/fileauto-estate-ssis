@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+                DTS:ObjectName="DisbursementLoad"
+                DTS:ExecutableType="Microsoft.Package"
+                DTS:PackageFormatVersion="8"
+                DTS:refId="Package">
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager DTS:ObjectName="InboundDisbursementLoad" DTS:CreationName="FLATFILE"
+                           DTS:refId="Package.ConnectionManagers[InboundDisbursementLoad]">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:ConnectionString="\\fileshare01\inbound\disbursement\disbursement.csv" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager DTS:ObjectName="ServicingDb" DTS:CreationName="OLEDB"
+                           DTS:refId="Package.ConnectionManagers[ServicingDb]">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:ConnectionString="@[$Project::ServicingDbConnection]" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Executables>
+    <DTS:Executable DTS:ObjectName="TruncateStaging"
+                    DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+                    DTS:refId="Package\TruncateStaging" />
+    <DTS:Executable DTS:ObjectName="RunExport"
+                    DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+                    DTS:refId="Package\RunExport" />
+    <DTS:Executable DTS:ObjectName="LogFailure"
+                    DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+                    DTS:refId="Package\LogFailure" />
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint DTS:ObjectName="TruncateThenExport"
+                              DTS:From="Package\TruncateStaging"
+                              DTS:To="Package\RunExport"
+                              DTS:EvalOp="Constraint" DTS:Value="2" />
+    <DTS:PrecedenceConstraint DTS:ObjectName="OnFailureLog"
+                              DTS:From="Package\TruncateStaging"
+                              DTS:To="Package\LogFailure"
+                              DTS:EvalOp="Constraint" DTS:Value="Failure" />
+  </DTS:PrecedenceConstraints>
+</DTS:Executable>

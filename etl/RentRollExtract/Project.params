@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SSIS:Parameters xmlns:SSIS="www.microsoft.com/SqlServer/SSIS">
+  <SSIS:Parameter SSIS:Name="ServicingDbConnection">
+    <SSIS:Properties>
+      <SSIS:Property SSIS:Name="DataType">String</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+  <SSIS:Parameter SSIS:Name="InboundRoot">
+    <SSIS:Properties>
+      <SSIS:Property SSIS:Name="DataType">String</SSIS:Property>
+      <SSIS:Property SSIS:Name="Value">\\fileshare01\inbound</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+</SSIS:Parameters>

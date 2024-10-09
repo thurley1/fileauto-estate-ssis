@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/SqlServer/SSIS">
+  <Name>EscrowLoad</Name>
+  <DeploymentModel>Project</DeploymentModel>
+  <Packages>
+    <Package>
+      <Name>EscrowStagingLoad.dtsx</Name>
+    </Package>
+  </Packages>
+</Project>

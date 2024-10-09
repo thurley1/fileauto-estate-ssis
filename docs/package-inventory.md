@@ -1,0 +1,41 @@
+# Package inventory
+
+| Project | Package | Writes |
+|---|---|---|
+| RemittanceLoad | RemittanceStagingLoad | StagingRemittance |
+| EscrowLoad | EscrowStagingLoad | StagingEscrow |
+| BoardingLoad | BoardingStagingLoad | StagingBoarding |
+| InvestorLoad | InvestorStagingLoad | StagingInvestor |
+| ValuationLoad | ValuationStagingLoad | StagingValuation |
+| TaxBillLoad | TaxBillStagingLoad | StagingTaxBill |
+| InsuranceLoad | InsuranceStagingLoad | StagingInsurance |
+| PayoffLoad | PayoffStagingLoad | StagingPayoff |
+| TrailingDocLoad | TrailingDocLoad | StagingTrailingDoc |
+| CollateralLoad | CollateralLoad | - |
+| CovenantLoad | CovenantLoad | - |
+| DrawLoad | DrawLoad | StagingDraw |
+| DelinquencyLoad | DelinquencyLoad | - |
+| CustodialLoad | CustodialLoad | - |
+| WatchlistLoad | WatchlistLoad | StagingWatchlist |
+| RentRollLoad | RentRollLoad | - |
+| AppraisalLoad | AppraisalLoad | - |
+| LoanTapeLoad | LoanTapeLoad | StagingLoanTape |
+| LockboxLoad | LockboxLoad | - |
+| BankFileLoad | BankFileLoad | - |
+| StatementLoad | StatementLoad | StagingStatement |
+| DisbursementLoad | DisbursementLoad | - |
+| BorrowerLoad | BorrowerLoad | - |
+| PropertyLoad | PropertyLoad | StagingProperty |
+| ServicingLoad | ServicingLoad | - |
+| PortfolioLoad | PortfolioLoad | - |
+| TrailingDocExtract | TrailingDocExtract | StagingTrailingDoc |
+| CollateralExtract | CollateralExtract | - |
+| CovenantExtract | CovenantExtract | - |
+| DrawExtract | DrawExtract | StagingDraw |
+| DelinquencyExtract | DelinquencyExtract | - |
+| CustodialExtract | CustodialExtract | - |
+| WatchlistExtract | WatchlistExtract | StagingWatchlist |
+| RentRollExtract | RentRollExtract | - |
+| AppraisalExtract | AppraisalExtract | - |
+| LoanTapeExtract | LoanTapeExtract | StagingLoanTape |
+| LockboxExtract | LockboxExtract | - |

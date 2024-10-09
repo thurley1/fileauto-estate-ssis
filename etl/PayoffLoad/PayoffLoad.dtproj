@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/SqlServer/SSIS">
+  <Name>PayoffLoad</Name>
+  <DeploymentModel>Project</DeploymentModel>
+  <Packages>
+    <Package>
+      <Name>PayoffStagingLoad.dtsx</Name>
+    </Package>
+  </Packages>
+</Project>

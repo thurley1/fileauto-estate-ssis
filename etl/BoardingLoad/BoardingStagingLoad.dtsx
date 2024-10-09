@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+                DTS:ObjectName="BoardingStagingLoad"
+                DTS:ExecutableType="Microsoft.Package"
+                DTS:PackageFormatVersion="8"
+                DTS:refId="Package">
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager DTS:ObjectName="InboundBoardingStagingLoad" DTS:CreationName="FLATFILE"
+                           DTS:refId="Package.ConnectionManagers[InboundBoardingStagingLoad]">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:ConnectionString="\\fileshare01\inbound\boarding\boarding.csv" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager DTS:ObjectName="ServicingDb" DTS:CreationName="OLEDB"
+                           DTS:refId="Package.ConnectionManagers[ServicingDb]">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:ConnectionString="Server=sql-svc01;Database=Servicing;User Id=svc_fileauto;Password=Pa55w0rd-Estate;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Executables>
+    <DTS:Executable DTS:ObjectName="TruncateStaging"
+                    DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+                    DTS:refId="Package\TruncateStaging" />
+    <DTS:Executable DTS:ObjectName="BoardingStagingLoadFlow"
+                    DTS:ExecutableType="Microsoft.Pipeline"
+                    DTS:refId="Package\BoardingStagingLoadFlow">
+      <DTS:ObjectData>
+        <pipeline>
+          <components>
+            <component refId="Package\BoardingStagingLoadFlow\InboundSource" name="InboundSource"
+                       componentClassID="Microsoft.FlatFileSource">
+              <connections>
+                <connection connectionManagerRefId="Package.ConnectionManagers[InboundBoardingStagingLoad]" />
+              </connections>
+            </component>
+            <component refId="Package\BoardingStagingLoadFlow\Cleanse" name="Cleanse"
+                       componentClassID="Microsoft.DerivedColumn" />
+            <component refId="Package\BoardingStagingLoadFlow\StagingDestination" name="StagingDestination"
+                       componentClassID="Microsoft.OLEDBDestination">
+              <connections>
+                <connection connectionManagerRefId="Package.ConnectionManagers[ServicingDb]" />
+              </connections>
+              <properties>
+                <property name="OpenRowset">dbo.StagingBoarding</property>
+              </properties>
+            </component>
+          </components>
+          <paths>
+            <path refId="Package\BoardingStagingLoadFlow.Paths[SourceToCleanse]"
+                  startId="Package\BoardingStagingLoadFlow\InboundSource.Outputs[Output]"
+                  endId="Package\BoardingStagingLoadFlow\Cleanse.Inputs[Input]" />
+            <path refId="Package\BoardingStagingLoadFlow.Paths[CleanseToStaging]"
+                  startId="Package\BoardingStagingLoadFlow\Cleanse.Outputs[Output]"
+                  endId="Package\BoardingStagingLoadFlow\StagingDestination.Inputs[Input]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:ObjectName="PromoteStaged"
+                    DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+                    DTS:refId="Package\PromoteStaged" />
+    <DTS:Executable DTS:ObjectName="LogFailure"
+                    DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+                    DTS:refId="Package\LogFailure" />
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint DTS:ObjectName="TruncateThenLoad"
+                              DTS:From="Package\TruncateStaging"
+                              DTS:To="Package\BoardingStagingLoadFlow"
+                              DTS:EvalOp="Constraint" DTS:Value="Success" />
+    <DTS:PrecedenceConstraint DTS:ObjectName="LoadThenPromote"
+                              DTS:From="Package\BoardingStagingLoadFlow"
+                              DTS:To="Package\PromoteStaged"
+                              DTS:EvalOp="ExpressionAndConstraint"
+                              DTS:Expression="@[User::RowCount] &gt; 0"
+                              DTS:Value="0" />
+    <DTS:PrecedenceConstraint DTS:ObjectName="OnFailureLog"
+                              DTS:From="Package\TruncateStaging"
+                              DTS:To="Package\LogFailure"
+                              DTS:EvalOp="Constraint" DTS:Value="Failure" />
+  </DTS:PrecedenceConstraints>
+</DTS:Executable>

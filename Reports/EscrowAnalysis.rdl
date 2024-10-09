@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition">
+  <Description>EscrowAnalysis - distributed to investors and servicing operations.</Description>
+  <DataSources>
+    <DataSource Name="ServicingShared">
+      <DataSourceReference>/Servicing/ServicingShared</DataSourceReference>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="Promoted">
+      <Query>
+        <DataSourceName>ServicingShared</DataSourceName>
+        <CommandType>StoredProcedure</CommandType>
+        <CommandText>dbo.usp_PromoteEscrow</CommandText>
+      </Query>
+    </DataSet>
+    <DataSet Name="Detail">
+      <Query>
+        <DataSourceName>ServicingShared</DataSourceName>
+        <CommandText>SELECT d.LoanNumber, d.Status, d.Amount, l.InvestorId
+  FROM dbo.Escrow d
+  INNER JOIN dbo.Loan l ON l.LoanId = d.LoanId
+ WHERE d.ChangedAt &gt;= @AsOf</CommandText>
+      </Query>
+    </DataSet>
+  </DataSets>
+  <ReportParameters>
+    <ReportParameter Name="AsOf">
+      <DataType>DateTime</DataType>
+      <Prompt>As of</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="SourceTable">
+      <DataType>String</DataType>
+      <Prompt>Source table</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+</Report>
