@@ -11,3 +11,4 @@ CREATE TABLE dbo.RentRoll (
     CONSTRAINT FK_RentRoll_Loan FOREIGN KEY (LoanId) REFERENCES dbo.Loan (LoanId)
 );
 GO
+-- rev 8

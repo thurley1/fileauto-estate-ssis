@@ -11,3 +11,4 @@ CREATE TABLE dbo.StagingInsurance (
     CONSTRAINT PK_StagingInsurance PRIMARY KEY (StagingInsuranceId)
 );
 GO
+-- rev 8
