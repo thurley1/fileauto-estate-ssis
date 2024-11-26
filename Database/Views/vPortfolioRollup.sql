@@ -7,3 +7,4 @@ SELECT a.LoanNumber,
     LEFT JOIN dbo.LoanBalance b ON b.LoanId = a.LoanId
     LEFT JOIN dbo.Investor c ON c.LoanId = a.LoanId;
 GO
+-- rev 9
