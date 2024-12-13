@@ -11,3 +11,4 @@ CREATE TABLE dbo.JobRunLog (
     CONSTRAINT FK_JobRunLog_Loan FOREIGN KEY (LoanId) REFERENCES dbo.Loan (LoanId)
 );
 GO
+-- rev 12
