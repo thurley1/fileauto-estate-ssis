@@ -12,3 +12,4 @@ CREATE TABLE dbo.Loan (
     CONSTRAINT PK_Loan PRIMARY KEY (LoanId)
 );
 GO
+-- rev 24
