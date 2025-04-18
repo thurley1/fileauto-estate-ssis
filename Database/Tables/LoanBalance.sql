@@ -11,4 +11,4 @@ CREATE TABLE dbo.LoanBalance (
     CONSTRAINT FK_LoanBalance_Loan FOREIGN KEY (LoanId) REFERENCES dbo.Loan (LoanId)
 );
 GO
--- rev 28
+-- rev 33
