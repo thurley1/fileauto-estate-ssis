@@ -11,3 +11,4 @@ CREATE TABLE dbo.ServicingAccount (
     CONSTRAINT FK_ServicingAccount_Loan FOREIGN KEY (LoanId) REFERENCES dbo.Loan (LoanId)
 );
 GO
+-- rev 35
