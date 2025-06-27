@@ -11,3 +11,4 @@ CREATE TABLE dbo.FileIngestLog (
     CONSTRAINT FK_FileIngestLog_Loan FOREIGN KEY (LoanId) REFERENCES dbo.Loan (LoanId)
 );
 GO
+-- rev 45
