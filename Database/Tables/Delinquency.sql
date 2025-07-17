@@ -11,3 +11,4 @@ CREATE TABLE dbo.Delinquency (
     CONSTRAINT FK_Delinquency_Loan FOREIGN KEY (LoanId) REFERENCES dbo.Loan (LoanId)
 );
 GO
+-- rev 48
