@@ -11,3 +11,4 @@ CREATE TABLE dbo.RemittanceDetail (
     CONSTRAINT FK_RemittanceDetail_Loan FOREIGN KEY (LoanId) REFERENCES dbo.Loan (LoanId)
 );
 GO
+-- rev 54
