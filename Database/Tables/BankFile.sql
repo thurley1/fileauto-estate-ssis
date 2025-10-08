@@ -11,3 +11,4 @@ CREATE TABLE dbo.BankFile (
     CONSTRAINT FK_BankFile_Loan FOREIGN KEY (LoanId) REFERENCES dbo.Loan (LoanId)
 );
 GO
+-- rev 63
