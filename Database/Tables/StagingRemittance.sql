@@ -11,3 +11,4 @@ CREATE TABLE dbo.StagingRemittance (
     CONSTRAINT PK_StagingRemittance PRIMARY KEY (StagingRemittanceId)
 );
 GO
+-- rev 73
