@@ -11,3 +11,4 @@ CREATE TABLE dbo.LookupLoanStatus (
     CONSTRAINT FK_LookupLoanStatus_Loan FOREIGN KEY (LoanId) REFERENCES dbo.Loan (LoanId)
 );
 GO
+-- rev 98
